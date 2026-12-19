@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="https://webfonts.typotheque.com/WF-013153-003425.css" type="text/css"/>
+<script>/* Classe de les pàgines secundàries (s'executa també a l'editor, perquè s'hi vegi el mateix disseny) */(function(){var m=location.pathname.replace(/\/$/,'').match(/^\/(som|creiem|fem|visita|contacta)$/);/* desactivat 11/12/2026: aquestes classes activaven el CSS del disseny antic damunt de les pàgines noves */ void m;})();</script>
+<script>if(window.top===window.self){
+/* Squarespace has no Catalan: declare the page Catalan and translate its built-in Spanish labels (same script as Girona) */
+document.documentElement.lang='ca';
+(function(){
+  var ca={'Saltar al contenido':'Salta al contingut','Abrir menú':'Obre el menú','Cerrar menú':'Tanca el menú','Buscar':'Cerca','Reproducir':'Reprodueix','Pausar':'Pausa','Activar sonido':'Activa el so','Silenciar':'Silencia','Volumen':'Volum','Configuración':'Configuració','Velocidad':'Velocitat','Calidad':'Qualitat','Ingresar a pantalla completa':'Pantalla completa','Salir de pantalla completa':'Surt de la pantalla completa','Hora actual':'Temps actual','Duración':'Durada','Retroceder':'Enrere','Avanzar':'Endavant','Siguiente':'Següent','Leer más':'Llegeix més','Read More':'→','Regístrate para recibir noticias y actualizaciones':'Vull rebre les novetats per correu','Regresar al menú anterior':'Torna al menú anterior','Automático':'Automàtic','Subtítulos':'Subtítols','Desactivado':'Desactivat','Nombre':'Nom','Apellido':'Cognoms','Correo electrónico':'Correu electrònic','Correo':'Correu','Mensaje':'Missatge','Enviar':'Envia','Asunto':'Assumpte','Teléfono':'Telèfon','(obligatorio)':'(obligatori)','Obligatorio':'Obligatori','¡Gracias!':'Gràcies!','Gracias':'Gràcies','Suscribirse':'Subscriu-me','Página no encontrada':'No hem trobat aquesta pàgina','Volver':'Torna','Ver':'Veure','Publicado en':'Publicat a','Etiquetas':'Etiquetes','Categorías':'Categories','Compartir':'Comparteix','Comentarios':'Comentaris','Entradas recientes':'Entrades recents','Más antiguas':'Més antigues','Más recientes':'Més recents','Aceptar':'Accepta','Rechazar':'Rebutja','Gestionar':'Gestiona','Aceptar todo':'Accepta-ho tot','Rechazar todo':'Rebutja-ho tot'};
+  var attrs=['aria-label','title','placeholder','value'];
+  function tr(s){var t=(s||'').trim();if(ca[t]&&ca[t]!==t)return s.replace(t,ca[t]);if(t.indexOf('Escrito por')===0)return s.replace('Escrito por','Per');return null}
+  function fix(root){if(!root||root.nodeType!==1)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,r;while((n=w.nextNode())){if((r=tr(n.nodeValue)))n.nodeValue=r}
+    [root].concat([].slice.call(root.querySelectorAll('[aria-label],[title],[placeholder],input[type=submit]'))).forEach(function(el){attrs.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a),x;if(v&&(x=tr(v)))el.setAttribute(a,x)})})}
+  function start(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){var v=m.target.getAttribute(m.attributeName),x;if(v&&(x=tr(v)))m.target.setAttribute(m.attributeName,x)}else m.addedNodes.forEach(function(n){var x;if(n.nodeType===1)fix(n);else if(n.nodeType===3&&(x=tr(n.nodeValue)))n.nodeValue=x})})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attrs})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+}</script>
+<script>if(window.top===window.self){
+/* Shared helpers (as Girona). Barcelona has no calendar yet, so the next service is fixed. */
+window.CN=window.CN||{};
+CN.service={when:'Cada diumenge a les 11\u00a0h',where:'Carrer Pujades, 100 · Poblenou',url:'/visita'};
+CN.nextService=function(){return Promise.resolve(CN.service)};
+}</script>

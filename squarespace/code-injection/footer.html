@@ -1,0 +1,81 @@
+<script>/* cn: mark blocks with classes so the layout does not depend only on :has(), which Safari sometimes fails to apply */
+(function(){var map=[['hex','.cnp-hex'],['h3','h3'],['h2','h2'],['pod','.cn-pod'],['cc','.cn-cc'],['img','.sqs-block-image'],['video','.sqs-block-video'],['script','script'],['btn','.sqs-block-button'],['form','.form-block']];
+function m(){document.querySelectorAll('.fe-block').forEach(function(b){map.forEach(function(p){if(b.querySelector(p[1]))b.classList.add('cnb-'+p[0])})});document.querySelectorAll('section.page-section').forEach(function(s){if(s.querySelector('.cnp-hex'))s.classList.add('cns-hex');if(s.querySelector('.cn-cc'))s.classList.add('cns-cc')})}
+m();document.addEventListener('DOMContentLoaded',m);window.addEventListener('load',m);})();</script>
+<script>/* cn: the 'cn' logo in the footer goes to the Ciutat Nova portal */
+(function(){function f(){var t=document.querySelector('#footer-sections #site-title, footer #site-title');if(t){t.href='https://www.ciutatnova.cat';t.setAttribute('aria-label','Ciutat Nova');}}f();document.addEventListener('DOMContentLoaded',f);})();</script>
+<script>if(window.top===window.self){
+/* Form placeholders and the footer year (as Girona) */
+document.addEventListener('DOMContentLoaded', function () {
+  var ph = {'.first-name input':'nom','.last-name input':'cognom(s)','.email input':'correu electrònic'};
+  Object.keys(ph).forEach(function (sel) { document.querySelectorAll(sel).forEach(function (el) { el.placeholder = ph[sel]; }); });
+  document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(/©\s*CIUTAT NOVA\s*20\d\d/i.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/20\d\d/,new Date().getFullYear());}
+});
+}</script>
+<script>if(window.top===window.self){
+/* Mobile menu: Inici, Visita’ns and Contacta, plus the Sunday card (as Girona) */
+(function(){
+  function go(){
+    var w=document.querySelector('.header-menu .header-menu-nav-wrapper');
+    if(!w||w.getAttribute('data-cn'))return; w.setAttribute('data-cn','1');
+    [['/','Inici'],['/visita','Visita’ns'],['/contacta','Contacta']].forEach(function(p){
+      if(w.querySelector('a[href="'+p[0]+'"]'))return;
+      var d=document.createElement('div');d.className='container header-menu-nav-item header-menu-nav-item--collection';
+      d.innerHTML='<a href="'+p[0]+'"><div class="header-menu-nav-item-content">'+p[1]+'</div></a>';if(p[0]=='/')w.insertBefore(d,w.firstChild);else w.appendChild(d);
+    });
+    var box=document.createElement('div');box.className='cn-mm';
+    box.innerHTML='<a class="cn-mm__card" href="/visita"><span class="cn-mm__lab">Culte</span><span class="cn-mm__when">Cada diumenge a les 11\u00a0h</span><span class="cn-mm__where">Carrer Pujades, 100 · Poblenou</span><span class="cn-mm__go">Com arribar-hi</span></a>'+
+      '<p class="cn-mm__note">Tothom hi és benvingut.</p>'+
+      '<div class="cn-mm__row"><a href="https://www.instagram.com/ciutatnovabcn/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/ciutatnova" target="_blank" rel="noopener">YouTube</a><a href="/contacta">Escriu-nos</a></div>';
+    w.parentNode.appendChild(box);
+    CN.nextService().then(function(n){if(!n)return;var c=box.querySelector('.cn-mm__card');c.href=n.url;c.querySelector('.cn-mm__when').textContent=n.when;c.querySelector('.cn-mm__where').textContent=n.where;}).catch(function(){});
+  }
+  document.addEventListener('DOMContentLoaded',go);window.addEventListener('load',go);go();
+})();
+}</script>
+<script>
+/* Secondary pages (cnp): put the page's own template (Page Settings > Advanced > Page Header Code Injection) above the old content.
+   For visitors, native blocks (contact form, video, creeds) are moved into it, so they keep working and stay editable.
+   In the Squarespace preview (logged in) it shows too, with copies of those blocks, and steps aside while editing. */
+(function(){
+  var top=window.top===window.self,host=null,navAdded=[];
+  function editing(){return document.body.classList.contains('sqs-edit-mode-active')||document.body.classList.contains('sqs-edit-mode');}
+  function render(){
+    var t=document.getElementById('cnp-tpl'),a=document.querySelector('#page article')||document.querySelector('#page');
+    if(!t||!a||a.querySelector('.cnp-host'))return;
+    var s=document.createElement('section');s.className='cnp-host';s.appendChild(t.content.cloneNode(true));a.insertBefore(s,a.firstChild);host=s;
+    var hd=document.getElementById('header');if(hd){var p=getComputedStyle(hd).position;if(p==='absolute'||p==='fixed')s.style.paddingTop=hd.offsetHeight+'px';}
+    [].forEach.call(s.querySelectorAll('[data-cnp-move]'),function(slot){[].forEach.call(document.querySelectorAll(slot.getAttribute('data-cnp-move')),function(x){var b=x.closest('.sqs-block')||x;if(!s.contains(b))slot.appendChild(top?b:b.cloneNode(true));});});
+    var md=[].filter.call(document.querySelectorAll('#page .markdown-block .sqs-block-content'),function(x){return !s.contains(x)});
+    [].forEach.call(s.querySelectorAll('[data-cnp-acc]'),function(box){var src=md[+box.getAttribute('data-cnp-acc')],d=null;if(!src)return;
+      [].slice.call(src.children).forEach(function(el){if(el.tagName==='H4'){d=document.createElement('details');var sm=document.createElement('summary');sm.textContent=el.textContent.replace(/^\s*\+\s*/,'');d.appendChild(sm);d.appendChild(document.createElement('div'));box.appendChild(d);}else if(d){d.lastChild.appendChild(top?el:el.cloneNode(true));}});});
+    document.documentElement.classList.add('cnp-on');
+    /* desktop menu: Què fem?, Visita’ns and Contacta next to the native links (as in the mobile menu) */
+    var l=document.querySelector('.header-display-desktop .header-nav-list'),tp=l&&l.querySelector('.header-nav-item');
+    if(tp)[['/fem','Què fem?'],['/visita','Visita’ns'],['/contacta','Contacta']].forEach(function(p){
+      if(l.querySelector('a[href="'+p[0]+'"]'))return;var n=tp.cloneNode(true);n.classList.remove('header-nav-item--active');var a2=n.querySelector('a');a2.setAttribute('href',p[0]);a2.removeAttribute('aria-current');a2.textContent=p[1];
+      if(location.pathname.replace(/\/$/,'')===p[0])n.classList.add('header-nav-item--active');l.appendChild(n);navAdded.push(n);});
+  }
+  function unrender(){if(host){host.remove();host=null;}document.documentElement.classList.remove('cnp-on');navAdded.forEach(function(n){n.remove()});navAdded=[];}
+  if(top){render();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);return;}
+  function sync(){if(editing())unrender();else render();}
+  sync();new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>if(window.top===window.self){
+/* Alt text i H1 que falten (es poden posar també al mateix editor; això és un coixí) */
+(function(){
+var alt={'bcn-hex-adoracio':'Una mà alçada durant el cant al culte d’adoració','bcn-hex-predicacio':'Un home predicant al culte de diumenge','bcn-hex-comunitat':'Persones de la comunitat conversant','bcn-band-culte':'Cultes de Ciutat Nova Barcelona','bcn-band-taranna':'La comunitat de Ciutat Nova Barcelona','Juan+Pablo':'Moment d’un culte de Ciutat Nova Barcelona','Juan Pablo':'Moment d’un culte de Ciutat Nova Barcelona'};
+var h1={'/':'Ciutat Nova Barcelona: església protestant al Poblenou','/creiem':'Què creiem?','/fem':'Què fem?','/contacta':'Contacta amb nosaltres'};
+function run(){
+[].forEach.call(document.querySelectorAll('img'),function(i){if((i.getAttribute('alt')||'').trim())return;var s=decodeURIComponent((i.getAttribute('data-src')||i.src||'')).split('?')[0];var a=null;for(var k in alt){if(s.indexOf(decodeURIComponent(k))>-1){a=alt[k];break;}}
+if(!a){var art=i.closest('article');var t=art&&art.querySelector('h1,h2,h3,.blog-title,.blog-list-item-title');if(t)a=t.textContent.trim();}
+if(a)i.setAttribute('alt',a);});
+var p=location.pathname.replace(/\/$/,'')||'/';
+if(h1[p]&&!document.querySelector('h1')){var e=document.createElement('h1');e.className='cn-sr';e.textContent=h1[p];var m=document.querySelector('main')||document.body;m.insertBefore(e,m.firstChild);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',run);
+})();
+}</script>
