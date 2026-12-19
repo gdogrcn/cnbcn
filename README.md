@@ -24,3 +24,7 @@ Això és la còpia del web en directe de Squarespace (`cnbcn.squarespace.com`, 
 
 - No s’hi han de desar contrasenyes.
 - El portal `www.ciutatnova.cat` és a `ciutatnova-web`; el web de Girona és a `cngrn`.
+
+## Arquitectura
+
+Com encaixa aquest web amb el de Girona i el portal, i què caldria per a un gestor de continguts comú: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (la mateixa còpia és a `ciutatnova-web` i `cngrn`).
