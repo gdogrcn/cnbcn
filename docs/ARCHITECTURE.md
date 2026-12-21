@@ -1,6 +1,6 @@
 # Ciutat Nova web architecture
 
-As of 19/12/2026. The readable, commentable copy is the Claude Doc «Ciutat Nova web architecture» (https://claude.ai/artifact/WJTXLbKmmJSyjh5a5oSMsA); this file is the copy kept with the code. Keep both in step.
+As of 21/12/2026. The readable, commentable copy is the Claude Doc «Ciutat Nova web architecture» (https://claude.ai/artifact/WJTXLbKmmJSyjh5a5oSMsA); this file is the copy kept with the code. Keep both in step.
 
 ## 1. Overview
 
@@ -168,7 +168,7 @@ The portal presents the church as a whole and holds what both cities share. Audi
 
 ### 4.2 Content and pages
 
-Live sitemap on 19/12/2026: 111 addresses (9 pages plus 102 under /musica/).
+Live sitemap on 21/12/2026: 111 addresses (9 pages plus 102 under /musica/). The sitemap lags the cançoner, which now lists 100 songs.
 
 | Address | Page | Source in `tools/` |
 | --- | --- | --- |
@@ -182,14 +182,16 @@ Live sitemap on 19/12/2026: 111 addresses (9 pages plus 102 under /musica/).
 | /wrf/ | Statement of faith of the World Reformed Fellowship | `wrf/` |
 | /culte/ | Worship: why we worship as we do, the elements of the service | `culte/` |
 | /membresia/ | Introduction to membership: `noindex`, not in footer or sitemap, reached only from «Per ser membre» on /creiem/ | `membresia/` |
-| /musica/ | Cançoner index: 96 Catalan songs, search by title, author or Bible reference, themes in four groups | `canconer/` |
+| /musica/ | Cançoner index: 100 Catalan songs (21/12/2026), search by title, author or Bible reference, themes in four groups | `canconer/` |
 | /musica/<slug>.html | One page per song and per medley | `canconer/` |
-| /musica/repertori/ (and /barcelona/, /girona/) | This Sunday’s songs per city (`noindex`), with «Preparar un altre diumenge» (`?data=AAAA-MM-DD`) | `canconer/build.py` |
+| /musica/<slug>.html, «Partitura» tab | Genevan psalms (since 19/12/2026) and hymns (pilot since 20/12/2026: Només hi ha un fonament, Fidels, Santa nit) show the melody with the Planning Center words under the notes; hymns also show the Planning Center chords over the notes and a «Quatre veus» view. Team check pages: /musica/salms/equip-NNN.html, /musica/himnes/equip-<tune>.html (`noindex`) | `salms/`, `himnes/`, `canconer/salm.js`, `salmfit.js`, `himnefit.js`, abcjs |
+| /musica/himnes/puja.html | Team tool (`noindex`, since 20/12/2026): upload a hymn melody in MusicXML (with or without the four voices); it is cut into the Planning Center lines, previewed and saved with the editor key to `api/melodia.php`; the next deploy downloads it (`tools/himnes/baixa_pujades.py`) and the song gets its «Partitura» tab. Files that aren’t MusicXML go to an inbox (`api/safata.php`) that a Claude thread converts. Sinalefas can be corrected by hand on each team page (`api/encaix.php`); chords on the score are placed on the notes where they fit the harmony | `canconer/himnepuja.js`, `api/melodia.php`, `api/safata.php`, `api/encaix.php`, secret `EDITOR_KEY` |
+| /musica/repertori/ (and /barcelona/, /girona/) | «Ordre del culte» (since 19/12/2026): each city’s next service from the Planning Center plan, with its songs, liturgical elements and linked series, its own title, description and share image (`noindex`); «Preparar un altre diumenge» (`?data=AAAA-MM-DD`). The cançoner index opens it from an «Ordre del culte» drop-down | `canconer/build.py` |
 | /partitures/*.pdf, /audio/*.mp3 | Scores (81) and recordings (45; uploaded separately, 124 MB) | `canconer/make_media.py` |
 
 Old addresses (creiem.html, heidelberg.html, nou-catecisme.html, credos-universals/, confessio-belga/, canons-de-dordrecht/, canconer.html, /canconer) answer with 301 redirects, written into `.htaccess` by `tools/urls/migrate.py`.
 
-**Navigation:** a header with the «cn» mark and a numbered index, 1 Creiem i confessem · 2 Cançoner · 3 Sèries, plus «Barcelona →» and «Girona →». On mobile, a bottom bar: Inici · Cançoner · Creiem. A footer site map in four columns: Creiem i confessem (Els credos universals, Les confessions reformades, Confessions i catecismes contemporanis) · Cançoner · Escolta (YouTube playlist, series, Spotify, Apple Podcasts) · Contacte (info@ciutatnova.cat, bcn.ciutatnova.cat, grn.ciutatnova.cat, both Instagram accounts, YouTube).
+**Navigation:** a header with the «cn» mark and the index Creiem i confessem · Cançoner · Sèries (without numbers since 21/12/2026), plus «Barcelona →» and «Girona →». On mobile, a bottom bar: Inici · Cançoner · Creiem. A footer site map in four columns: Creiem i confessem (Els credos universals, Les confessions reformades, Confessions i catecismes contemporanis) · Cançoner · Escolta (YouTube playlist, series, Spotify, Apple Podcasts) · Contacte (info@ciutatnova.cat, bcn.ciutatnova.cat, grn.ciutatnova.cat, both Instagram accounts, YouTube).
 
 ### 4.3 Architecture
 
@@ -202,9 +204,9 @@ Old addresses (creiem.html, heidelberg.html, nou-catecisme.html, credos-universa
 
 **The home page is hand-written.** Generators copy its header and footer into every page and replace marked blocks inside it (for example `canconer-home:start`).
 
-**CSS in modules:** `tools/css/site/00…07-*.css` becomes `site.css` and `tools/css/canconer/00…16-*.css` becomes `canconer.css`; file order is the cascade. Never edit `site/assets/css/` directly.
+**CSS in modules:** `tools/css/site/00…07-*.css` becomes `site.css` and `tools/css/canconer/00…18-*.css` becomes `canconer.css`; file order is the cascade. Never edit `site/assets/css/` directly.
 
-**JavaScript:** `canconer.js` (list, search, song view, chord parsing, transposition, print, repertoire, tablet mode, dark mode), `docs.js` (mobile section bar, catechism navigation, notes, screen Wake Lock), `video.js` (shared player; the creed text follows the video line by line).
+**JavaScript:** `canconer.js` (list, search, song view, chord parsing, transposition, print, repertoire, tablet mode, dark mode), `docs.js` (mobile section bar, catechism navigation, notes, screen Wake Lock), `video.js` (shared player; the creed text follows the video line by line). `salm.js`, `salmfit.js` and `himnefit.js` draw the psalm and hymn scores with abcjs and fit the live Planning Center words to the melody in the browser (melodies: Goudimel corpus for psalms, Open Hymnal Project for hymns, both in `tools/salms` and `tools/himnes`).
 
 **PHP endpoints** (`site/api/`, PHP 7.4):
 
@@ -212,6 +214,7 @@ Old addresses (creiem.html, heidelberg.html, nou-catecisme.html, credos-universa
 | --- | --- | --- |
 | `canco.php` | One song’s lyrics and chords, live from Planning Center | 2 minutes |
 | `diumenge.php` | Each city’s next Sunday plan, or the plan for `?data=`; liturgical texts become small links to /culte/ | 5 minutes per date |
+| `canconer-index.php` | The live song index: every Planning Center song with its id, tags, arrangements (keys, tempo, chart type) and, if it is in the cançoner, its number, page and credits. JSON, or `?format=md`; `?q=` and `?id=` filter. For people and Claude threads (PR 11, 19/12/2026) | 10 minutes (song list); 25 songs’ arrangements per request |
 | `ultima-canco.php` | Newest video in the YouTube «Cançoner» playlist | 6 hours |
 | `culte-video.php` | Video for /culte/ |  |
 | `contacte.php` | Contact form to info@ciutatnova.cat, with a honeypot field and a timing check |  |
@@ -268,7 +271,7 @@ The three sites share no database. They are tied together by links, by one DNS z
  │  │ Barcelona        │ ◀──▶ │ Portal and cançoner  │ ◀──▶ │ Girona           │   │
  │  │ bcn.ciutatnova…  │links │ www.ciutatnova.cat   │links │ grn.ciutatnova…  │   │
  │  │ Squarespace,     │      │ static Python build, │      │ Squarespace,     │   │
- │  │ private for now  │      │ PHP 7.4              │      │ live, calendar   │   │
+ │  │ private for now  │      │ PHP 7.4, 100 songs   │      │ live, calendar   │   │
  │  └──────────────────┘      └──────────┬───────────┘      └────────┬─────────┘   │
  └───────────────────────────────────────┼───────────────────────────┼─────────────┘
                               ┌──────────┴─────────┐                 │
@@ -313,7 +316,7 @@ Open: two near-identical yellows and two navies (web and print) coexist; a commo
 
 - **Service time and place** are written in three places and kept in step by hand.
 - **Creeds and catechisms:** full texts on the portal, older partial copies on Barcelona’s legacy pages (its Heidelberg stops at question 30; /creiemiconfessem dates the NCC to 2017, it is from 2012).
-- **The cançoner:** 96 songs on the portal with live lyrics; 56 on Barcelona’s /musica with lyrics stored in Squarespace.
+- **The cançoner:** 100 songs on the portal with live lyrics; 56 on Barcelona’s /musica with lyrics stored in Squarespace.
 - **Scripts:** the translator, the `CN` helpers, the mobile menu and the footer logo script exist twice.
 - **Repository copies:** each Squarespace change needs a manual copy into its repository.
 
@@ -380,7 +383,7 @@ A CMS should hold one content store with three presentations, keep Planning Cent
 
 ## 7. Sources and glossary
 
-- Live sites, checked 19/12/2026: [grn.ciutatnova.cat](https://grn.ciutatnova.cat) (pages, navigation, sitemap), [www.ciutatnova.cat](https://www.ciutatnova.cat) (home, cançoner, sitemap, Sunday repertoire endpoint), [bcn.ciutatnova.cat](https://bcn.ciutatnova.cat) (lock page).
+- Live sites, checked 19/12/2026 and 21/12/2026: [grn.ciutatnova.cat](https://grn.ciutatnova.cat) (pages, navigation, sitemap), [www.ciutatnova.cat](https://www.ciutatnova.cat) (home, cançoner, sitemap, Sunday repertoire endpoint), [bcn.ciutatnova.cat](https://bcn.ciutatnova.cat) (lock page).
 - Repositories: [gdogrcn/cngrn](https://github.com/gdogrcn/cngrn), [gdogrcn/cnbcn](https://github.com/gdogrcn/cnbcn), [gdogrcn/ciutatnova-web](https://github.com/gdogrcn/ciutatnova-web).
 - Project files: brand guide (18/12), joint audit of GRN, BCN and the portal (11/12), Girona audit and next steps, Barcelona audit and status, portal handover (17/12), cançoner notes, calendar editing guide.
 
